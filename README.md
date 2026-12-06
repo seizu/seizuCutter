@@ -222,6 +222,14 @@ The result is in `dist\seizucutter`. Pass on the whole folder. It needs the Micr
 - SeizuCutter cutter attachment: [MakerWorld](https://makerworld.com/en/models/3564112)
 - Software built with [Claude Code](https://claude.com/claude-code) support
 
+## Disclaimer
+
+You use SeizuCutter, the cutter attachment and this documentation entirely at your own risk. The software moves a real machine with a sharp blade. You are responsible for your printer, your setup and your own safety. The authors accept no liability for damage to printers, attachments, materials or other property, or for injuries, data loss or any other harm, whether caused by the software, by errors in it or by its use.
+
+Using SeizuCutter requires LAN mode and Developer Mode on your printer and runs the printer outside of its intended use. This may affect your warranty.
+
+SeizuCutter is an independent project. It is not affiliated with, endorsed by or supported by Bambu Lab. Bambu Lab and all printer model names are trademarks of their respective owners.
+
 ## License
 
 [MIT license](LICENSE)
