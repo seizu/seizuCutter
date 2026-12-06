@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seizucutter"
+dynamic = ["version"]
+description = "SeizuCutter: turns a Bambu Lab printer into a vinyl cutter with a drag knife"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "pywebview",
+    # Linux has no built-in web view for Python from uv, Qt brings its own
+    "pywebview[qt]; sys_platform == 'linux'",
+    "paho-mqtt>=2",
+    "svgelements",
+    "trimesh",
+    "shapely>=2",
+    "numpy",
+    "platformdirs",
+    "segno",
+]
+
+[project.urls]
+Homepage = "https://github.com/seizu/seizuCutter"
+
+[project.optional-dependencies]
+dev = ["pyinstaller"]
+
+[project.scripts]
+seizucutter = "seizucutter.__main__:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "seizucutter.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+seizucutter = ["ui/web/**/*"]

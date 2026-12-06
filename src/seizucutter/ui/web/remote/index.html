@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>SeizuCutter</title>
+<link rel="stylesheet" href="remote.css">
+<script src="js/i18n.js"></script>
+<script src="js/locks.js"></script>
+<script src="remote.js"></script>
+</head>
+<body>
+<!-- Phone page of the remote control (spec section 6, layout A): everything on one page, from top to bottom. -->
+<div id="lost-bar" class="bar bar-bad" role="alert" hidden data-i18n="remote.lost"></div>
+
+<header id="status" class="status">
+  <div class="status-conn"><span id="conn-dot" class="dot off"></span><span id="conn-text"></span></div>
+</header>
+
+<div id="messages" class="messages" aria-live="polite"></div>
+
+<main id="controls">
+  <section id="assistant" class="box">
+    <div id="flow" hidden>
+      <h2 id="flow-title" class="flow-title"></h2>
+      <p id="flow-text" class="flow-text"></p>
+      <div id="flow-warning" class="warning" hidden></div>
+      <div id="flow-checks" class="checks" hidden>
+        <p class="safety-notice" data-i18n="safety.start_notice"></p>
+        <label class="check"><input type="checkbox" id="check-safety"><span data-i18n="job.confirm_notice"></span></label>
+      </div>
+      <div id="flow-actions" class="buttons"></div>
+    </div>
+    <div id="starts">
+      <h2 class="flow-title" data-i18n="cal.status"></h2>
+      <div id="missing" class="hint"></div>
+      <div class="buttons column">
+        <button type="button" id="btn-guide" class="primary" data-i18n="cal.guide"></button>
+        <button type="button" id="btn-home" data-i18n="jog.home"></button>
+        <button type="button" id="btn-z" data-i18n="cal.flow_z"></button>
+        <button type="button" id="btn-cross" data-i18n="cal.flow_cross"></button>
+        <button type="button" id="btn-offset" data-i18n="cal.flow_offset"></button>
+        <button type="button" id="btn-limits" data-i18n="cal.flow_limits"></button>
+      </div>
+      <div id="start-hints" class="hints"></div>
+    </div>
+  </section>
+
+  <section id="jog" class="box">
+    <h2 class="box-title" data-i18n="jog.title"></h2>
+    <div id="position" class="jog-position"></div>
+    <div class="steps-label" data-i18n="remote.step"></div>
+    <div id="steps" class="steps" role="radiogroup"></div>
+    <div class="jog-grid">
+      <div class="pad">
+        <span></span><button type="button" id="jog-y-plus" class="jog-btn">Y+</button><span></span>
+        <button type="button" id="jog-x-minus" class="jog-btn">X-</button><span class="pad-center">XY</span><button type="button" id="jog-x-plus" class="jog-btn">X+</button>
+        <span></span><button type="button" id="jog-y-minus" class="jog-btn">Y-</button><span></span>
+      </div>
+      <div class="zcol">
+        <button type="button" id="jog-z-up" class="jog-btn z-btn"></button>
+        <button type="button" id="jog-z-down" class="jog-btn z-btn"></button>
+      </div>
+    </div>
+    <div id="jog-flow-buttons" class="buttons" hidden>
+      <button type="button" id="jog-finish" class="primary" data-i18n="cal.finish"></button>
+      <button type="button" id="jog-cancel" data-i18n="cal.cancel"></button>
+    </div>
+    <div class="buttons column">
+      <button type="button" id="btn-lift" data-i18n="jog.free_knife"></button>
+      <button type="button" id="btn-park" data-i18n="jog.free_and_park"></button>
+      <button type="button" id="btn-maint" data-i18n="jog.maintenance"></button>
+    </div>
+    <div id="jog-hints" class="hints"></div>
+  </section>
+
+  <section id="stop-box" class="stop-box">
+    <button type="button" id="btn-stop" class="stop" data-i18n="stop.button" disabled></button>
+    <div id="stop-hint" class="hint" hidden></div>
+  </section>
+</main>
+
+<div id="end" class="end" hidden>
+  <p id="end-text" class="end-text"></p>
+  <button type="button" id="btn-retry" class="primary" data-i18n="remote.retry" hidden></button>
+</div>
+</body>
+</html>
