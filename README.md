@@ -42,6 +42,8 @@ The cutter attachment is on MakerWorld:
 
 It is a remix of [UMTS (Universal Modular Tool System) by Falu Mendy](https://makerworld.com/en/models/2029113) and holds a standard Roland style drag knife holder.
 
+The print files (STL and 3MF) are also in this repository, sorted by printer model, in the [models](models) folder.
+
 ## Supported printers and status
 
 The app is built for printers with a 256 x 256 mm bed: X1 Carbon, X1E, P1S and P1P. In the app they appear as the models X1 and P1.
@@ -50,6 +52,7 @@ The app is built for printers with a 256 x 256 mm bed: X1 Carbon, X1E, P1S and P
 |---|---|
 | P1S | Tested on the real printer (firmware 01.10.00.00), released |
 | P1P | Uses the P1 profile, not tested separately |
+| P2S | Not tested. Print files are in [models/P2S](models/P2S), the app has no P2S profile yet |
 | X1 Carbon, X1E | Locked as "hardware test pending" until the hardware test is done |
 | A1, A1 mini | Placeholders, locked, a dedicated cutter attachment is still needed |
 
