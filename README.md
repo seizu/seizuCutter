@@ -77,7 +77,15 @@ You do **not** need to install Python yourself. SeizuCutter uses [uv](https://do
 
 ## Installation
 
-### The easy way
+### Windows: installer
+
+Download `SeizuCutter-<version>-setup_win.exe` from the [latest release](https://github.com/seizu/seizuCutter/releases/latest) and run it. By default SeizuCutter is installed for your user only, without admin rights. You can choose another folder or an installation for all users. The installer creates a Start menu entry and, if you like, a desktop icon. To update, run the installer of the new version. Your settings are kept.
+
+The release also has a portable ZIP (`SeizuCutter-<version>-windows.zip`). Unpack it anywhere and double-click `seizucutter.exe`.
+
+The installer and the program are not signed. On the first start Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**. SeizuCutter needs the Microsoft WebView2 runtime, which Windows 10 and 11 usually have already.
+
+### The easy way (Windows, macOS, Linux)
 
 1. Download the project: on GitHub click **Code**, then **Download ZIP**, and unpack the ZIP to a folder of your choice.
 2. Start SeizuCutter:
@@ -211,13 +219,21 @@ New languages: add `src/seizucutter/ui/web/i18n/<code>.json` with all keys of `e
 
 ### Windows package
 
-A standalone Windows build (a folder with `seizucutter.exe`, no console window) is made with PyInstaller, from the project folder:
+Releases are built by GitHub Actions ([.github/workflows/release.yml](.github/workflows/release.yml)). Set the new version in `src/seizucutter/__init__.py`, commit, then push a tag with the same version, for example `git tag v0.9.2` and `git push origin v0.9.2`. The workflow builds the installer and the portable ZIP and attaches both to a new release. The tag must match the version in `__init__.py`, otherwise the build stops.
+
+To build locally, from the project folder:
 
 ```
 uv run --extra dev pyinstaller packaging\seizucutter.spec
 ```
 
-The result is in `dist\seizucutter`. Pass on the whole folder. It needs the Microsoft WebView2 runtime, which Windows 10 and 11 usually have already.
+The result is in `dist\seizucutter` (a folder with `seizucutter.exe`, no console window). For the installer, install [Inno Setup 6](https://jrsoftware.org/isinfo.php) and run:
+
+```
+iscc -DAppVersion=0.9.2 packaging\seizucutter.iss
+```
+
+The program icon is `packaging/seizucutter.ico`, made from `packaging/seizucutter_icon.png`.
 
 ## Credits
 

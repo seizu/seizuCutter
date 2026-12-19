@@ -1,0 +1,67 @@
+# Builds the Windows installer and a portable ZIP.
+# Pushing a tag like v0.9.1 creates a GitHub release with both files.
+# Starting the workflow by hand (Actions tab, Run workflow) only builds, the files are under the run's artifacts.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10
+
+      - name: Read version
+        id: version
+        run: |
+          VERSION=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' src/seizucutter/__init__.py)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Version $VERSION"
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "$GITHUB_REF_NAME" != "v$VERSION" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match __version__ $VERSION in src/seizucutter/__init__.py"
+            exit 1
+          fi
+
+      - name: Build with PyInstaller
+        run: uv run --locked --extra dev pyinstaller --noconfirm packaging/seizucutter.spec
+
+      - name: Portable ZIP
+        run: |
+          cd dist
+          7z a -tzip "SeizuCutter-${{ steps.version.outputs.version }}-windows.zip" seizucutter
+
+      - name: Installer
+        # Inno Setup is preinstalled on the Windows runner, install it only if that ever changes.
+        # Options use "-" instead of "/", Git Bash would turn "/D..." into a path.
+        run: |
+          ISCC="/c/Program Files (x86)/Inno Setup 6/ISCC.exe"
+          if [ ! -f "$ISCC" ]; then choco install innosetup -y --no-progress; fi
+          "$ISCC" "-DAppVersion=${{ steps.version.outputs.version }}" packaging/seizucutter.iss
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: SeizuCutter-${{ steps.version.outputs.version }}-windows
+          path: |
+            dist/SeizuCutter-*-setup_win.exe
+            dist/SeizuCutter-*-windows.zip
+
+      - name: GitHub release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v3
+        with:
+          name: SeizuCutter ${{ steps.version.outputs.version }}
+          generate_release_notes: true
+          files: |
+            dist/SeizuCutter-*-setup_win.exe
+            dist/SeizuCutter-*-windows.zip
