@@ -11,6 +11,10 @@
   <sub><a href="https://youtu.be/kgBC5nVcAjs">Watch the explainer video</a></sub>
 </p>
 
+<p align="center">
+  <b>Windows:</b> <a href="https://github.com/seizu/seizuCutter/releases/latest">download the installer</a> (<code>SeizuCutter-&lt;version&gt;-setup_win.exe</code>) &nbsp;·&nbsp; <b>macOS / Linux:</b> see <a href="#installation">Installation</a>
+</p>
+
 ## What it does
 
 SeizuCutter is a desktop app that drives a Bambu Lab printer as a cutting plotter. A cutter attachment with a spring loaded drag knife holder is mounted on the print head. You load an SVG file (or a flat STL), place the motif on the bed and cut it.
@@ -85,7 +89,10 @@ The release also has a portable ZIP (`SeizuCutter-<version>-windows.zip`). Unpac
 
 The installer and the program are not signed. On the first start Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**. SeizuCutter needs the Microsoft WebView2 runtime, which Windows 10 and 11 usually have already.
 
-### The easy way (Windows, macOS, Linux)
+### macOS, Linux, or Windows without installer
+
+This way runs SeizuCutter from the source code and always works with the newest state on GitHub.
+
 
 1. Download the project: on GitHub click **Code**, then **Download ZIP**, and unpack the ZIP to a folder of your choice.
 2. Start SeizuCutter:
@@ -198,6 +205,16 @@ Printer profiles, settings, materials and calibration are stored in the configur
 - Linux: `~/.config/seizucutter`
 
 The environment variable `SEIZUCUTTER_CONFIG_DIR` changes the folder. The access code is stored in plain text in `printers.json`, the app never shows it.
+
+### Log file
+
+SeizuCutter writes its log, including errors, to `seizucutter.log`. If you report a problem, please attach this file.
+
+- Windows: `%LOCALAPPDATA%\seizucutter\Logs`
+- macOS: `~/Library/Logs/seizucutter`
+- Linux: `~/.local/state/seizucutter/log`
+
+The file is limited to 1 MB, the three previous files are kept as `seizucutter.log.1` to `.3`. The environment variable `SEIZUCUTTER_LOG_DIR` changes the folder.
 
 ## Development
 
